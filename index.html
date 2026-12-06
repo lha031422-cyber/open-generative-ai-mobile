@@ -103,8 +103,14 @@ footer{padding:20px;text-align:center;color:#677286;font-size:10px}
   </div>
   <div class="field"><label>제외할 요소 (선택)</label><input id="negative" placeholder="예: 글자, 워터마크, 흐릿한 얼굴"></div>
   <button class="btn secondary" id="enhance">✨ 프롬프트 정리하기</button>
-  <button class="btn primary" id="copyPrompt" style="margin-top:9px">프롬프트 복사</button>
-  <div class="status" id="promptStatus"></div>
+  <button class="btn primary" id="generateImage" style="margin-top:9px">🎨 실제 이미지 생성하기</button>
+  <button class="btn secondary" id="copyPrompt" style="margin-top:9px">프롬프트 복사</button>
+  <div class="status" id="promptStatus">Cloudflare Workers AI 이미지 생성 연결됨 · Flux 1 Schnell</div>
+  <div class="preview" id="generatedPreview">생성된 이미지가 여기에 표시됩니다.</div>
+  <div class="two" style="margin-top:9px">
+   <button class="btn secondary" id="downloadGenerated" disabled>이미지 다운로드</button>
+   <button class="btn secondary" id="saveGenerated" disabled>내 작업실에 저장</button>
+  </div>
  </div>
  <div class="panel">
   <h3>이미지 보관함에 추가</h3>
@@ -113,7 +119,7 @@ footer{padding:20px;text-align:center;color:#677286;font-size:10px}
   <div class="field"><label>작업 이름</label><input id="imageName" placeholder="예: 시니어 드라마 1컷"></div>
   <button class="btn primary" id="saveImage">내 작업실에 저장</button>
   <div class="status" id="imageStatus"></div>
-  <div class="notice">이미지 생성 엔진은 아직 연결되지 않았습니다. 이 버튼은 이미지 생성인 척하는 가짜 기능이 아니라, 실제 이미지 파일을 보관하는 기능입니다.</div>
+  <div class="notice">위의 실제 이미지 생성 버튼은 기존 Cloudflare Worker와 Flux 1 Schnell을 사용합니다. 생성된 이미지는 미리보기 후 다운로드하거나 내 작업실에 저장할 수 있습니다.</div>
  </div>
 </section>
 
@@ -183,6 +189,65 @@ $('saveImage').onclick=()=>{if(!selectedData){$('imageStatus').textContent='먼�
 function renderGallery(){const el=$('galleryList'),a=getItems();el.innerHTML='';if(!a.length){el.innerHTML='<div class="empty">저장된 작업이 없습니다.</div>';return}a.forEach(x=>{const d=document.createElement('div');d.className='item';const im=document.createElement('img');im.src=x.src;const sm=document.createElement('small');sm.textContent=x.name+' · '+x.date;const bt=document.createElement('button');bt.className='btn secondary tiny';bt.textContent='이미지 저장';bt.style.width='100%';bt.onclick=()=>{const link=document.createElement('a');link.href=x.src;link.download=(x.name||'image')+'.png';link.click()};d.append(im,sm,bt);el.append(d)})}
 function renderRecent(){const el=$('recent'),a=getItems().slice(0,2);el.innerHTML='';if(!a.length){el.innerHTML='<div class="empty">아직 저장된 작업이 없습니다.</div>';return}a.forEach(x=>{const d=document.createElement('div');d.className='item';const im=document.createElement('img');im.src=x.src;const sm=document.createElement('small');sm.textContent=x.name;d.append(im,sm);el.append(d)})}
 $('clearGallery').onclick=()=>{if(confirm('저장된 이미지를 모두 삭제할까요?')){setItems([]);renderGallery();renderRecent()}};
+
+const IMAGE_WORKER_URL='https://wandering-haze-e3c8.lha000125.workers.dev/';
+let generatedImageData='';
+function makeImagePrompt(){
+ const base=$('prompt').value.trim();
+ if(!base) throw new Error('먼저 장면 설명을 입력해 주세요.');
+ const ratio=$('ratio').value;
+ const style=$('style').value;
+ const negative=$('negative').value.trim();
+ return `${base}. ${style}, ${ratio}, cinematic composition, detailed realistic image, consistent character appearance, professional lighting. No text, no subtitles, no logo, no watermark.${negative?' Avoid: '+negative+'.':''}`;
+}
+async function createImage(){
+ const button=$('generateImage');
+ try{
+  const prompt=makeImagePrompt();
+  if(prompt.length>2048) throw new Error('프롬프트가 2048자를 넘었습니다. 조금 줄여 주세요.');
+  button.disabled=true;button.textContent='이미지 생성 중…';
+  $('promptStatus').textContent='Cloudflare AI가 이미지를 생성하고 있습니다. 잠시 기다려 주세요.';
+  $('generatedPreview').textContent='이미지 생성 중…';
+  $('downloadGenerated').disabled=true;$('saveGenerated').disabled=true;
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),180000);
+  let response,data;
+  try{
+   response=await fetch(IMAGE_WORKER_URL,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({prompt}),
+    signal:controller.signal
+   });
+   data=await response.json();
+  }finally{clearTimeout(timer)}
+  if(!response.ok || !data || data.success===false) throw new Error(data?.error||`Worker 요청 오류 (HTTP ${response.status})`);
+  const uri=data.dataURI||data.dataUri||data.image;
+  if(typeof uri!=='string'||!uri.startsWith('data:image/')) throw new Error('이미지 데이터(dataURI)를 받지 못했습니다. Worker 응답을 확인해 주세요.');
+  generatedImageData=uri;selectedData=uri;
+  $('generatedPreview').innerHTML='';
+  const img=document.createElement('img');img.src=uri;img.alt='AI 생성 이미지';$('generatedPreview').append(img);
+  $('preview').innerHTML='';const savedPreview=document.createElement('img');savedPreview.src=uri;savedPreview.alt='저장할 이미지';$('preview').append(savedPreview);
+  $('imageName').value=$('imageName').value.trim()||'여름 AI 생성 이미지';
+  $('downloadGenerated').disabled=false;$('saveGenerated').disabled=false;
+  $('promptStatus').textContent='이미지 생성 완료! 다운로드하거나 내 작업실에 저장할 수 있습니다.';
+ }catch(e){
+  const message=e.name==='AbortError'?'이미지 생성 시간이 3분을 초과했습니다. 다시 시도해 주세요.':(e.message||'알 수 없는 오류');
+  $('generatedPreview').textContent='이미지를 생성하지 못했습니다.';
+  $('promptStatus').textContent='생성 실패: '+message;
+ }finally{button.disabled=false;button.textContent='🎨 실제 이미지 생성하기'}
+}
+$('generateImage').onclick=createImage;
+$('downloadGenerated').onclick=()=>{
+ if(!generatedImageData)return;
+ const a=document.createElement('a');a.href=generatedImageData;a.download='yeoreum-ai-image-'+Date.now()+'.jpg';document.body.append(a);a.click();a.remove();
+};
+$('saveGenerated').onclick=()=>{
+ if(!generatedImageData){$('promptStatus').textContent='먼저 이미지를 생성해 주세요.';return}
+ const items=getItems();items.unshift({id:Date.now(),name:$('imageName').value.trim()||'여름 AI 생성 이미지',src:generatedImageData,date:new Date().toLocaleString('ko-KR')});
+ try{setItems(items);$('promptStatus').textContent='생성 이미지를 내 작업실에 저장했습니다.';renderGallery();renderRecent()}
+ catch(e){$('promptStatus').textContent='저장 공간이 부족합니다. 먼저 다운로드해 주세요.'}
+};
 $('enhance').onclick=()=>{const p=$('prompt').value.trim();if(!p){$('promptStatus').textContent='먼저 장면을 입력해 주세요.';return}const full=`${p}, ${$('style').value}, ${$('ratio').value}, high detail, professional composition, consistent lighting${$('negative').value.trim()?', avoid: '+$('negative').value.trim():''}`;$('prompt').value=full;$('promptStatus').textContent='프롬프트를 정리했습니다.'};
 $('copyPrompt').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('promptStatus').textContent='프롬프트를 복사했습니다.'}catch{$('promptStatus').textContent='복사를 지원하지 않는 환경입니다. 텍스트를 길게 눌러 복사해 주세요.'}};
 $('copyVideo').onclick=async()=>{try{await navigator.clipboard.writeText($('videoPrompt').value);$('copyVideo').textContent='복사 완료'}catch{$('copyVideo').textContent='텍스트를 직접 복사해 주세요'}};

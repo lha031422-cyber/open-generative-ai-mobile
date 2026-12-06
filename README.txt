@@ -25,4 +25,7 @@
 - 이미지·영상 생성 엔진은 별도 연결이 필요합니다. 기존 이미지/영상/음성/립싱크 화면과 작업실 기능은 유지됩니다.
 \n v0.3.2: 장면별 이미지 프롬프트 출력, 인물·연도 연속성 강화, 중복 본문 방지.\n
 
-v0.3.4: 선택적으로 Gemini API 키를 이 브라우저의 localStorage에 저장하고 자동 불러오기/삭제 기능을 추가했습니다. 저장은 기본 해제이며, 공용 기기에서는 저장하지 마세요. 브라우저 데이터 삭제 시 저장된 키도 사라집니다.
+v0.3.5: 선택적으로 Gemini API 키를 이 브라우저의 localStorage에 저장하고 자동 불러오기/삭제 기능을 추가했습니다. 저장은 기본 해제이며, 공용 기기에서는 저장하지 마세요. 브라우저 데이터 삭제 시 저장된 키도 사라집니다.
+
+
+v0.3.5: Restored actual image generation button using the existing Cloudflare Worker endpoint and Flux 1 Schnell. Generated images can be previewed, downloaded, and saved to the local workroom.
