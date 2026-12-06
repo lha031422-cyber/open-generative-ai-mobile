@@ -20,7 +20,7 @@ main{padding:18px}.hero{padding:22px 18px;border:1px solid #383354;border-radius
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}.panel h3{margin:0 0 13px;font-size:15px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:#c4ccda;margin-bottom:7px}.field textarea,.field input,.field select{width:100%;border:1px solid var(--line);background:#0e121c;color:var(--txt);border-radius:12px;padding:12px;outline:none}.field textarea{min-height:108px;resize:vertical}.field textarea:focus,.field input:focus,.field select:focus{border-color:var(--accent)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn{border:0;border-radius:13px;padding:13px 15px;font-weight:750}.primary{background:linear-gradient(110deg,#9586ff,#6e9cff);color:white;width:100%}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}.tiny{font-size:11px;padding:8px 11px}.notice{border:1px solid #69552c;background:#2b2417;color:#e9d4a4;border-radius:12px;padding:11px;font-size:11px;margin-top:12px}
 .hidden{display:none!important}.preview{border:1px dashed #39445b;border-radius:14px;min-height:145px;display:grid;place-items:center;color:var(--muted);overflow:hidden;text-align:center;padding:12px}.preview img{max-width:100%;max-height:340px;object-fit:contain;border-radius:10px}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.item{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px;min-width:0}.item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}.item small{display:block;color:var(--muted);font-size:10px;margin-top:6px;overflow-wrap:anywhere}.empty{color:var(--muted);font-size:12px;text-align:center;padding:24px}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#10141ff2;border-top:1px solid var(--line);backdrop-filter:blur(14px);padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.navin{width:100%;max-width:760px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav button{background:transparent;color:var(--muted);border:0;border-radius:12px;padding:8px 3px;font-size:10px}.nav button span{display:block;font-size:18px;margin-bottom:2px}.nav button.active{background:#282442;color:#c6bcff}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#10141ff2;border-top:1px solid var(--line);backdrop-filter:blur(14px);padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.navin{width:100%;max-width:760px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.nav button{background:transparent;color:var(--muted);border:0;border-radius:12px;padding:8px 3px;font-size:10px}.nav button span{display:block;font-size:18px;margin-bottom:2px}.nav button.active{background:#282442;color:#c6bcff}
 .status{font-size:11px;color:var(--muted);margin-top:10px;min-height:16px}.tag{display:inline-block;font-size:10px;color:#9fe5d9;background:#15312e;border-radius:6px;padding:3px 7px;margin-left:5px}
 footer{padding:20px;text-align:center;color:#677286;font-size:10px}
 @media(min-width:600px){.tools{grid-template-columns:repeat(4,1fr)}.gallery{grid-template-columns:repeat(3,1fr)}main{padding:24px}}
@@ -34,6 +34,7 @@ footer{padding:20px;text-align:center;color:#677286;font-size:10px}
  <div class="hero"><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1>상상하는 모든 것을<br>만드는 나만의 AI 스튜디오</h1><p>갤럭시 모바일에 최적화된 무료 중심 제작 공간</p></div>
  <div class="section-head"><h2>크리에이티브 도구</h2><span class="sub">MOBILE TOOLS</span></div>
  <div class="tools">
+  <button class="tool" data-go="script"><span class="ico">📝</span><b>대본 스튜디오</b><small>자동 생성 · 직접 설정</small></button>
   <button class="tool active" data-go="image"><span class="ico">🎨</span><b>이미지 스튜디오</b><small>프롬프트 · 이미지 보관</small></button>
   <button class="tool" data-go="video"><span class="ico">🎬</span><b>영상 스튜디오</b><small>영상 제작 연결 준비</small></button>
   <button class="tool" data-go="voice"><span class="ico">🎙️</span><b>음성 스튜디오</b><small>브라우저 음성 읽기</small></button>
@@ -41,7 +42,53 @@ footer{padding:20px;text-align:center;color:#677286;font-size:10px}
  </div>
  <div class="section-head"><h2>최근 작업</h2><button class="secondary tiny" data-go="gallery">전체 보기</button></div>
  <div id="recent" class="gallery"><div class="empty">아직 저장된 작업이 없습니다.</div></div>
- <div class="notice">현재 버전은 모바일 웹 기본 작업실입니다. 실제 AI 이미지·영상 생성은 별도의 무료 추론 엔진 연결이 필요합니다. 유료 API를 자동 호출하지 않습니다.</div>
+ <div class="notice">현재 버전은 모바일 웹 기본 작업실과 대본 초안 편집 기능을 제공합니다. 실제 AI 이미지·영상 생성은 별도의 무료 추론 엔진 연결이 필요합니다. 유료 API를 자동 호출하지 않습니다.</div>
+</section>
+
+
+<section id="script" class="page hidden">
+ <div class="section-head"><h2>📝 대본 스튜디오</h2><span class="sub">SCRIPT WORKSPACE · BETA</span></div>
+ <div class="panel">
+  <h3>제작 방식</h3>
+  <div class="two">
+   <button class="btn primary" id="scriptAutoMode" type="button">✨ 자동 제작</button>
+   <button class="btn secondary" id="scriptManualMode" type="button">⚙️ 직접 설정</button>
+  </div>
+  <p class="sub" id="scriptModeHelp">주제만 입력하면 기본 장르와 구성을 추천하는 빠른 제작 방식입니다.</p>
+  <div class="field"><label for="scriptTopic">이야기 주제 / 핵심 소재</label><textarea id="scriptTopic" placeholder="예: 20년 동안 가족에게 무시당한 어머니가 숨겨둔 편지 한 장으로 진실을 밝힌다."></textarea></div>
+  <div class="two">
+   <div class="field"><label for="scriptGenre">장르</label><select id="scriptGenre">
+    <option value="자동 추천">자동 추천</option><option>시니어 감동 드라마</option><option>시니어 사이다·반전</option><option>가족·휴먼 드라마</option><option>막장·복수 드라마</option><option>미스터리·추리</option><option>로맨스</option><option>코미디</option><option>역사·시대극</option><option>공포·스릴러</option><option>건강 정보</option><option>생활 정보·교양</option><option>동화·어린이</option><option>다큐멘터리·실화풍</option><option>브이로그·일상</option><option>제품·서비스 홍보</option><option>자유 창작</option>
+   </select></div>
+   <div class="field"><label for="scriptLength">영상 길이</label><select id="scriptLength"><option value="30초">30초 쇼츠</option><option value="60초" selected>60초 쇼츠</option><option value="90초">90초 쇼츠</option><option value="3분">3분</option><option value="5분">5분</option><option value="10분">10분</option><option value="15분">15분</option><option value="20분">20분</option></select></div>
+  </div>
+  <div class="two">
+   <div class="field"><label for="scriptFormat">화면 비율</label><select id="scriptFormat"><option>9:16 세로 쇼츠</option><option>16:9 가로 롱폼</option><option>1:1 정사각형</option></select></div>
+   <div class="field"><label for="scriptTone">대사·연출 분위기</label><select id="scriptTone"><option>몰입감 있고 자연스럽게</option><option>짧고 강렬하게</option><option>감동적이고 눈물 나게</option><option>통쾌하고 시원하게</option><option>긴장감 있고 반전 있게</option><option>따뜻하고 유쾌하게</option><option>차분하고 신뢰감 있게</option></select></div>
+  </div>
+  <div id="scriptManualFields" class="hidden">
+   <div class="field"><label for="scriptCharacters">등장인물 설정</label><textarea id="scriptCharacters" placeholder="예: 정숙(72세, 할머니, 단호하지만 따뜻함)&#10;서연(29세, 손녀, 솔직하고 정의로움)"></textarea></div>
+   <div class="field"><label for="scriptEnding">원하는 결말 / 꼭 넣을 장면</label><textarea id="scriptEnding" placeholder="예: 마지막에 할머니가 숨겨온 편지의 진실이 밝혀지고 손녀가 오열한다."></textarea></div>
+   <div class="field"><label for="scriptSceneCount">장면 수</label><select id="scriptSceneCount"><option>자동 추천</option><option>5컷</option><option>8컷</option><option selected>10컷</option><option>12컷</option><option>15컷</option><option>20컷</option></select></div>
+  </div>
+  <button class="btn primary" id="makeScript" style="margin-top:8px">✨ 대본 구성 만들기</button>
+  <div class="status" id="scriptStatus" aria-live="polite">대본 제작 설정을 입력해 주세요.</div>
+  <div class="notice">현재 ZIP 버전에는 대본 제작 화면과 저장·복사·영상 스튜디오 전달 기능이 추가됩니다. 외부 생성형 AI API는 아직 연결되어 있지 않아, 아래 버튼은 AI 완성본이 아닌 편집 가능한 대본 초안 템플릿을 만듭니다.</div>
+ </div>
+ <div class="panel">
+  <div class="section-head" style="margin-top:0"><h3 style="margin:0">생성된 대본</h3><span class="sub" id="scriptOutputMeta">아직 결과 없음</span></div>
+  <div class="field"><label for="scriptOutput">대본 편집</label><textarea id="scriptOutput" style="min-height:330px" placeholder="대본 초안이 여기에 표시됩니다. 직접 수정할 수 있습니다."></textarea></div>
+  <div class="two">
+   <button class="btn secondary" id="copyScript">대본 복사</button>
+   <button class="btn secondary" id="downloadScript">TXT 저장</button>
+  </div>
+  <button class="btn primary" id="sendScriptToVideo" style="margin-top:9px">🎬 영상 스튜디오로 보내기</button>
+  <div class="status" id="scriptSaveStatus"></div>
+ </div>
+ <div class="panel">
+  <div class="section-head" style="margin-top:0"><h3 style="margin:0">내 대본 보관함</h3><span class="sub">이 기기에 저장</span></div>
+  <div id="savedScripts"><div class="empty">저장된 대본이 없습니다.</div></div>
+ </div>
 </section>
 
 <section id="image" class="page hidden">
@@ -69,62 +116,15 @@ footer{padding:20px;text-align:center;color:#677286;font-size:10px}
  </div>
 </section>
 
-
 <section id="video" class="page hidden">
- <div class="section-head">
-  <h2>🎬 영상 스튜디오</h2>
-  <span class="sub">VIDEO WORKSPACE</span>
- </div>
-
- <div class="panel">
-  <h3>이미지 → 영상 변환</h3>
-
-  <div class="field">
-   <label>시작 이미지 선택</label>
-   <input type="file" id="videoImage" accept="image/*">
-  </div>
-
-  <div id="videoImagePreview" class="preview">
-   시작 이미지 미리보기
-  </div>
-
-  <div class="field">
-   <label>영상 장면 설명</label>
-   <textarea id="videoPrompt" placeholder="예: 할머니가 지갑을 열고 미소 짓는다. 카메라는 천천히 얼굴로 다가간다."></textarea>
-  </div>
-
-  <div class="field">
-   <label>영상 길이</label>
-   <select id="videoDuration">
-    <option value="5">5초</option>
-    <option value="10">10초</option>
-   </select>
-  </div>
-
-  <div class="field">
-   <label>화면 비율</label>
-   <select id="videoRatio">
-    <option value="9:16">세로 9:16 (쇼츠)</option>
-    <option value="16:9">가로 16:9</option>
-   </select>
-  </div>
-
-  <button class="btn secondary" id="copyVideo" style="width:100%">
-   영상 프롬프트 복사
-  </button>
-
-  <button class="btn primary" id="generateVideo" style="width:100%;margin-top:10px">
-   🎬 영상 생성
-  </button>
-
-  <div id="videoStatus" class="notice">
-   이미지와 움직임 설명을 입력해 주세요.
-  </div>
-
-  <div id="videoResult"></div>
+ <div class="section-head"><h2>🎬 영상 스튜디오</h2><span class="sub">VIDEO WORKSPACE</span></div>
+ <div class="panel"><h3>영상 제작 준비</h3>
+  <div class="field"><label>영상 장면 설명</label><textarea id="videoPrompt" placeholder="인물, 장소, 카메라 움직임, 표정, 대사를 자세히 입력하세요."></textarea></div>
+  <div class="field"><label>영상 길이</label><select><option>6초</option><option>8초</option><option>10초</option><option>15초</option></select></div>
+  <button class="btn secondary" id="copyVideo" style="width:100%">영상 프롬프트 복사</button>
+  <div class="notice">무료 영상 생성 엔진은 아직 연결 전입니다. 현재는 프롬프트 작성과 복사까지 사용할 수 있습니다. API 결제는 발생하지 않습니다.</div>
  </div>
 </section>
-
 
 <section id="voice" class="page hidden">
  <div class="section-head"><h2>🎙️ 음성 스튜디오</h2><span class="sub">BROWSER TTS</span></div>
@@ -154,7 +154,7 @@ footer{padding:20px;text-align:center;color:#677286;font-size:10px}
 
 <section id="settings" class="page hidden">
  <div class="section-head"><h2>⚙️ 설정</h2></div>
- <div class="panel"><h3>앱 정보</h3><p class="sub">Open Generative AI Mobile · v0.1.0</p><p class="sub">모바일 웹 · 무료 우선 · 한국어</p></div>
+ <div class="panel"><h3>앱 정보</h3><p class="sub">Open Generative AI Mobile · v0.2.0</p><p class="sub">모바일 웹 · 무료 우선 · 한국어 · 대본 스튜디오 추가</p></div>
  <div class="panel"><h3>무료 정책</h3><p class="sub">이 버전은 유료 API를 자동 호출하지 않습니다. 실제 생성 엔진 연결 시에도 무료·오픈소스 경로를 우선합니다.</p></div>
  <div class="panel"><h3>홈 화면에 설치</h3><p class="sub">HTTPS 주소로 배포한 뒤 크롬 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.</p></div>
 </section>
@@ -162,11 +162,11 @@ footer{padding:20px;text-align:center;color:#677286;font-size:10px}
 </main>
 </div>
 <nav class="nav"><div class="navin">
-<button class="active" data-go="home"><span>⌂</span>홈</button><button data-go="image"><span>✦</span>이미지</button><button data-go="gallery"><span>▦</span>작업실</button><button data-go="settings"><span>⚙</span>설정</button>
+<button class="active" data-go="home"><span>⌂</span>홈</button><button data-go="script"><span>✎</span>대본</button><button data-go="image"><span>✦</span>이미지</button><button data-go="gallery"><span>▦</span>작업실</button><button data-go="settings"><span>⚙</span>설정</button>
 </div></nav>
 <script>
 const pages=[...document.querySelectorAll('.page')];
-function go(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===id));window.scrollTo(0,0);if(id==='gallery')renderGallery();if(id==='home')renderRecent();}
+function go(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===id));window.scrollTo(0,0);if(id==='gallery')renderGallery();if(id==='home')renderRecent();if(id==='script')renderSavedScripts();}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 const $=id=>document.getElementById(id);
 function getItems(){try{return JSON.parse(localStorage.getItem('ogai_items')||'[]')}catch{return []}}
@@ -180,102 +180,52 @@ $('clearGallery').onclick=()=>{if(confirm('저장된 이미지를 모두 삭제�
 $('enhance').onclick=()=>{const p=$('prompt').value.trim();if(!p){$('promptStatus').textContent='먼저 장면을 입력해 주세요.';return}const full=`${p}, ${$('style').value}, ${$('ratio').value}, high detail, professional composition, consistent lighting${$('negative').value.trim()?', avoid: '+$('negative').value.trim():''}`;$('prompt').value=full;$('promptStatus').textContent='프롬프트를 정리했습니다.'};
 $('copyPrompt').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('promptStatus').textContent='프롬프트를 복사했습니다.'}catch{$('promptStatus').textContent='복사를 지원하지 않는 환경입니다. 텍스트를 길게 눌러 복사해 주세요.'}};
 $('copyVideo').onclick=async()=>{try{await navigator.clipboard.writeText($('videoPrompt').value);$('copyVideo').textContent='복사 완료'}catch{$('copyVideo').textContent='텍스트를 직접 복사해 주세요'}};
+
+// ===== 대본 스튜디오 (v0.2.0) =====
+let scriptMode='auto';
+let currentScript='';
+const scriptStoreKey='ogai_scripts_v1';
+function savedScripts(){try{return JSON.parse(localStorage.getItem(scriptStoreKey)||'[]')}catch{return []}}
+function storeScripts(a){localStorage.setItem(scriptStoreKey,JSON.stringify(a))}
+$('scriptAutoMode').onclick=()=>{scriptMode='auto';$('scriptManualFields').classList.add('hidden');$('scriptAutoMode').className='btn primary';$('scriptManualMode').className='btn secondary';$('scriptModeHelp').textContent='주제만 입력하면 기본 장르와 구성을 추천하는 빠른 제작 방식입니다.'};
+$('scriptManualMode').onclick=()=>{scriptMode='manual';$('scriptManualFields').classList.remove('hidden');$('scriptManualMode').className='btn primary';$('scriptAutoMode').className='btn secondary';$('scriptModeHelp').textContent='인물, 결말, 장면 수를 직접 지정해 대본 구성을 만듭니다.'};
+function buildScriptDraft(){
+ const topic=$('scriptTopic').value.trim();
+ if(!topic){$('scriptStatus').textContent='이야기 주제를 먼저 입력해 주세요.';return}
+ const genre=$('scriptGenre').value==='자동 추천'?(scriptMode==='auto'?'주제 기반 자동 추천':'자유 창작'):$('scriptGenre').value;
+ const length=$('scriptLength').value, format=$('scriptFormat').value, tone=$('scriptTone').value;
+ const chars=scriptMode==='manual'&&$('scriptCharacters').value.trim()?$('scriptCharacters').value.trim():'등장인물은 주제와 장르에 맞게 설정 (이름·나이·외모·성격을 확정한 뒤 모든 장면에서 동일하게 유지)';
+ const ending=scriptMode==='manual'&&$('scriptEnding').value.trim()?$('scriptEnding').value.trim():'마지막 장면에서 주제의 핵심 진실 또는 감정적 의미가 드러나는 여운 있는 결말';
+ const countRaw=scriptMode==='manual'?$('scriptSceneCount').value:'자동 추천';
+ const count=countRaw==='자동 추천'?(length==='30초'?5:length==='60초'?8:length==='90초'?10:length==='3분'?12:length==='5분'?15:20):parseInt(countRaw,10);
+ const beats=['강렬한 첫 장면과 궁금증','인물과 상황 소개','갈등의 시작','갈등이 커지는 사건','숨겨진 단서 또는 감정의 변화','진실이 드러나는 순간','최고조의 선택과 행동','여운을 남기는 마무리'];
+ let out=`[여름 AI STUDIO 대본 초안]\n주제: ${topic}\n장르: ${genre}\n영상 길이: ${length}\n화면 비율: ${format}\n대사·연출: ${tone}\n제작 방식: ${scriptMode==='auto'?'자동 구성':'직접 설정'}\n\n[등장인물]\n${chars}\n\n[전체 줄거리]\n${topic}을(를) 중심으로 ${genre} 장르의 이야기를 전개한다. 초반에는 시청자의 궁금증을 만드는 사건을 제시하고, 중반에는 인물의 선택과 갈등을 쌓는다. 후반에는 감정 또는 사건의 핵심을 드러내고 자연스럽게 결말로 연결한다.\n\n[장면별 대본]\n`;
+ for(let i=0;i<count;i++){
+  const beat=beats[Math.min(i,beats.length-1)];
+  out+=`\n장면 ${i+1} — ${beat}\n화면: ${topic}의 흐름에 맞는 구체적인 행동과 표정을 보여준다. 인물의 얼굴, 헤어스타일, 의상, 장소와 시간대를 앞뒤 장면에서 동일하게 유지한다.\n대사: [이 장면의 인물과 상황에 맞는 짧고 자연스러운 대사 작성]\n연출: ${tone}. 불필요한 효과음 표현이나 의미 없는 추임새는 넣지 않는다.\n`;
+ }
+ out+=`\n[결말 방향]\n${ending}\n\n[제작 메모]\n- 장면 순서와 인과관계를 유지한다.\n- 인물별 말투와 목소리 특성을 일관되게 유지한다.\n- 대본에 없는 인물·소품·행동을 임의로 추가하지 않는다.\n- 자막·화면 글자는 편집 단계에서 별도로 결정한다.\n- 이 결과는 편집 가능한 초안 템플릿이며, 실제 AI가 작성한 완성 대본은 아니다.\n`;
+ currentScript=out;$('scriptOutput').value=out;$('scriptOutputMeta').textContent=`${length} · ${count}개 장면`;$('scriptStatus').textContent='초안 구성을 만들었습니다. 대본을 직접 수정한 뒤 저장하거나 영상 스튜디오로 보내세요.';$('scriptSaveStatus').textContent='';
+}
+$('makeScript').onclick=buildScriptDraft;
+$('copyScript').onclick=async()=>{const t=$('scriptOutput').value.trim();if(!t){$('scriptSaveStatus').textContent='복사할 대본이 없습니다.';return}try{await navigator.clipboard.writeText(t);$('scriptSaveStatus').textContent='대본을 복사했습니다.'}catch{$('scriptSaveStatus').textContent='클립보드를 사용할 수 없습니다. 대본을 길게 눌러 복사해 주세요.'}};
+$('downloadScript').onclick=()=>{const t=$('scriptOutput').value.trim();if(!t){$('scriptSaveStatus').textContent='저장할 대본이 없습니다.';return}const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yeoreum-script-'+new Date().toISOString().slice(0,10)+'.txt';a.click();URL.revokeObjectURL(a.href);$('scriptSaveStatus').textContent='TXT 파일 저장을 시작했습니다.'};
+$('sendScriptToVideo').onclick=()=>{const t=$('scriptOutput').value.trim();if(!t){$('scriptSaveStatus').textContent='먼저 대본 초안을 만들어 주세요.';return}$('videoPrompt').value=t;go('video');$('copyVideo').textContent='영상 프롬프트 복사';};
+function renderSavedScripts(){
+ const el=$('savedScripts'),a=savedScripts();el.innerHTML='';
+ if(!a.length){el.innerHTML='<div class="empty">저장된 대본이 없습니다.</div>';return}
+ a.forEach(x=>{const card=document.createElement('div');card.className='item';const title=document.createElement('b');title.textContent=x.title;const meta=document.createElement('small');meta.textContent=x.date+' · '+x.genre;const row=document.createElement('div');row.className='two';const open=document.createElement('button');open.className='btn secondary tiny';open.textContent='열기';open.onclick=()=>{$('scriptOutput').value=x.text;currentScript=x.text;$('scriptOutputMeta').textContent=x.length||'저장된 대본';window.scrollTo(0,0)};const del=document.createElement('button');del.className='btn secondary tiny';del.textContent='삭제';del.onclick=()=>{storeScripts(savedScripts().filter(s=>s.id!==x.id));renderSavedScripts()};row.append(open,del);card.append(title,meta,row);el.append(card)});
+}
+const saveScriptButton=document.createElement('button');
+saveScriptButton.className='btn secondary';saveScriptButton.textContent='내 대본 보관함에 저장';saveScriptButton.style.width='100%';saveScriptButton.style.marginTop='9px';
+saveScriptButton.onclick=()=>{const t=$('scriptOutput').value.trim();if(!t){$('scriptSaveStatus').textContent='저장할 대본이 없습니다.';return}const a=savedScripts();a.unshift({id:Date.now(),title:$('scriptTopic').value.trim()||'새 대본',genre:$('scriptGenre').value,date:new Date().toLocaleString('ko-KR'),length:$('scriptLength').value,text:t});try{storeScripts(a.slice(0,50));$('scriptSaveStatus').textContent='이 기기의 대본 보관함에 저장했습니다.';renderSavedScripts()}catch(e){$('scriptSaveStatus').textContent='저장 공간이 부족합니다.'}};
+$('scriptSaveStatus').parentElement.append(saveScriptButton);
+
 function loadVoices(){if(!('speechSynthesis'in window))return;const vs=speechSynthesis.getVoices();$('voiceSelect').innerHTML='<option value="">기본 목소리</option>';vs.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';$('voiceSelect').append(o)})}
 if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 $('speak').onclick=()=>{if(!('speechSynthesis'in window)){$('voiceStatus').textContent='이 브라우저는 음성 읽기를 지원하지 않습니다.';return}const t=$('speechText').value.trim();if(!t)return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=Number($('rate').value);const v=speechSynthesis.getVoices()[$('voiceSelect').value];if(v)u.voice=v;speechSynthesis.speak(u)};
 $('stopSpeak').onclick=()=>speechSynthesis?.cancel();
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 renderRecent();
-
-// 실제 AI 이미지 생성 기능
-const IMAGE_API = "https://wandering-haze-e3c8.lha000125.workers.dev/";
-
-const imageGenerateButton = document.createElement("button");
-imageGenerateButton.className = "btn primary";
-imageGenerateButton.id = "generateAIImage";
-imageGenerateButton.textContent = "✨ AI 이미지 생성";
-imageGenerateButton.style.marginTop = "12px";
-
-const imageResult = document.createElement("div");
-imageResult.id = "aiImageResult";
-imageResult.className = "preview";
-imageResult.style.marginTop = "12px";
-imageResult.textContent = "생성된 이미지가 여기에 표시됩니다.";
-
-$("copyPrompt").insertAdjacentElement("afterend", imageGenerateButton);
-imageGenerateButton.insertAdjacentElement("afterend", imageResult);
-
-imageGenerateButton.onclick = async () => {
-  const prompt = $("prompt").value.trim();
-
-  if (!prompt) {
-    $("promptStatus").textContent = "먼저 이미지 설명을 입력해 주세요.";
-    return;
-  }
-
-  imageGenerateButton.disabled = true;
-  imageGenerateButton.textContent = "이미지 생성 중...";
-  imageResult.textContent = "AI가 이미지를 만들고 있습니다.";
-
-  try {
-    const response = await fetch(IMAGE_API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || !data.success || !data.dataURI) {
-      throw new Error(data.error || "이미지 생성에 실패했습니다.");
-    }
-
-    imageResult.innerHTML = "";
-    const img = document.createElement("img");
-    img.src = data.dataURI;
-    img.alt = "AI 생성 이미지";
-    imageResult.appendChild(img);
-
-    selectedData = data.dataURI;
-    $("imageStatus").textContent = "AI 이미지 생성 완료! 작업 이름을 입력하고 저장할 수 있습니다.";
-
-  } catch (error) {
-    imageResult.textContent = "생성 실패: " + error.message;
-  } finally {
-    imageGenerateButton.disabled = false;
-    imageGenerateButton.textContent = "✨ AI 이미지 생성";
-  }
-};
-
- // 영상 시작 이미지 미리보기
-const videoImageInput = document.getElementById("videoImage");
-const videoImagePreview = document.getElementById("videoImagePreview");
-
-videoImageInput.addEventListener("change", () => {
-  const file = videoImageInput.files[0];
-
-  if (!file) return;
-
-  if (!file.type.startsWith("image/")) {
-    $("videoStatus").textContent = "이미지 파일을 선택해 주세요.";
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-    videoImagePreview.innerHTML = "";
-
-    const img = document.createElement("img");
-    img.src = reader.result;
-    img.alt = "영상 시작 이미지";
-    img.style.width = "100%";
-    img.style.borderRadius = "12px";
-
-    videoImagePreview.appendChild(img);
-  };
-
-  reader.readAsDataURL(file);
-});
 </script>
 </body></html>
