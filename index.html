@@ -31,7 +31,7 @@ footer{padding:20px;text-align:center;color:#677286;font-size:10px}
 <header><div class="brand"><div class="logo">✦</div><div><b>OPEN GENERATIVE AI</b><small>MOBILE CREATIVE STUDIO</small></div></div><span class="pill">FREE FIRST</span></header>
 <main>
 <section id="home" class="page">
- <div class="hero"><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1>상상하는 모든 것을<br>만드는 나만의 AI 스튜디오</h1><p>갤럭시 모바일에 최적화된 무료 중심 제작 공간</p></div>
+ <div class="hero"><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1>상상하는 모든 것을<br>만드는 나만의 AI 스튜디오</h1><p>갤럭시 모바일에 최적화된 AI 대본 제작 스튜디오</p></div>
  <div class="section-head"><h2>크리에이티브 도구</h2><span class="sub">MOBILE TOOLS</span></div>
  <div class="tools">
   <button class="tool" data-go="script"><span class="ico">📝</span><b>대본 스튜디오</b><small>자동 생성 · 직접 설정</small></button>
@@ -42,12 +42,12 @@ footer{padding:20px;text-align:center;color:#677286;font-size:10px}
  </div>
  <div class="section-head"><h2>최근 작업</h2><button class="secondary tiny" data-go="gallery">전체 보기</button></div>
  <div id="recent" class="gallery"><div class="empty">아직 저장된 작업이 없습니다.</div></div>
- <div class="notice">현재 버전은 모바일 웹 기본 작업실과 대본 초안 편집 기능을 제공합니다. 실제 AI 이미지·영상 생성은 별도의 무료 추론 엔진 연결이 필요합니다. 유료 API를 자동 호출하지 않습니다.</div>
+ <div class="notice">대본 스튜디오는 Gemini API를 통해 실제 대본을 생성합니다. 이미지·영상 생성 엔진은 별도 연결이 필요합니다.</div>
 </section>
 
 
 <section id="script" class="page hidden">
- <div class="section-head"><h2>📝 대본 스튜디오</h2><span class="sub">SCRIPT WORKSPACE · BETA</span></div>
+ <div class="section-head"><h2>📝 대본 스튜디오</h2><span class="sub">SCRIPT WORKSPACE · AI</span></div>
  <div class="panel">
   <h3>제작 방식</h3>
   <div class="two">
@@ -55,6 +55,7 @@ footer{padding:20px;text-align:center;color:#677286;font-size:10px}
    <button class="btn secondary" id="scriptManualMode" type="button">⚙️ 직접 설정</button>
   </div>
   <p class="sub" id="scriptModeHelp">주제만 입력하면 기본 장르와 구성을 추천하는 빠른 제작 방식입니다.</p>
+  <div class="field"><label for="geminiKey">Gemini API 키 (이 기기에서 입력 · 저장하지 않음)</label><input id="geminiKey" type="password" autocomplete="off" placeholder="Google AI Studio에서 발급한 API 키"><small class="sub">키는 저장하지 않으며 생성 후 입력칸을 비웁니다. <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color:#b4aaff">Google AI Studio에서 API 키 발급</a></small></div>
   <div class="field"><label for="scriptTopic">이야기 주제 / 핵심 소재</label><textarea id="scriptTopic" placeholder="예: 20년 동안 가족에게 무시당한 어머니가 숨겨둔 편지 한 장으로 진실을 밝힌다."></textarea></div>
   <div class="two">
    <div class="field"><label for="scriptGenre">장르</label><select id="scriptGenre">
@@ -71,9 +72,9 @@ footer{padding:20px;text-align:center;color:#677286;font-size:10px}
    <div class="field"><label for="scriptEnding">원하는 결말 / 꼭 넣을 장면</label><textarea id="scriptEnding" placeholder="예: 마지막에 할머니가 숨겨온 편지의 진실이 밝혀지고 손녀가 오열한다."></textarea></div>
    <div class="field"><label for="scriptSceneCount">장면 수</label><select id="scriptSceneCount"><option>자동 추천</option><option>5컷</option><option>8컷</option><option selected>10컷</option><option>12컷</option><option>15컷</option><option>20컷</option></select></div>
   </div>
-  <button class="btn primary" id="makeScript" style="margin-top:8px">✨ 대본 구성 만들기</button>
+  <button class="btn primary" id="makeScript" style="margin-top:8px">✨ AI 완성 대본 생성</button>
   <div class="status" id="scriptStatus" aria-live="polite">대본 제작 설정을 입력해 주세요.</div>
-  <div class="notice">현재 ZIP 버전에는 대본 제작 화면과 저장·복사·영상 스튜디오 전달 기능이 추가됩니다. 외부 생성형 AI API는 아직 연결되어 있지 않아, 아래 버튼은 AI 완성본이 아닌 편집 가능한 대본 초안 템플릿을 만듭니다.</div>
+  <div class="notice">실제 대본 생성은 Gemini API를 호출합니다. 무료 사용 가능 여부와 한도는 Google 계정·모델별 정책에 따라 달라질 수 있습니다. 무료 등급 요청은 Google의 데이터 사용 정책이 적용될 수 있으니 개인정보나 민감한 내용을 입력하지 마세요. API 키는 이 기기에 저장하지 않습니다.</div>
  </div>
  <div class="panel">
   <div class="section-head" style="margin-top:0"><h3 style="margin:0">생성된 대본</h3><span class="sub" id="scriptOutputMeta">아직 결과 없음</span></div>
@@ -154,7 +155,7 @@ footer{padding:20px;text-align:center;color:#677286;font-size:10px}
 
 <section id="settings" class="page hidden">
  <div class="section-head"><h2>⚙️ 설정</h2></div>
- <div class="panel"><h3>앱 정보</h3><p class="sub">Open Generative AI Mobile · v0.2.0</p><p class="sub">모바일 웹 · 무료 우선 · 한국어 · 대본 스튜디오 추가</p></div>
+ <div class="panel"><h3>앱 정보</h3><p class="sub">Open Generative AI Mobile · v0.3.0</p><p class="sub">모바일 웹 · 무료 우선 · 한국어 · 대본 스튜디오 추가</p></div>
  <div class="panel"><h3>무료 정책</h3><p class="sub">이 버전은 유료 API를 자동 호출하지 않습니다. 실제 생성 엔진 연결 시에도 무료·오픈소스 경로를 우선합니다.</p></div>
  <div class="panel"><h3>홈 화면에 설치</h3><p class="sub">HTTPS 주소로 배포한 뒤 크롬 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.</p></div>
 </section>
@@ -189,25 +190,98 @@ function savedScripts(){try{return JSON.parse(localStorage.getItem(scriptStoreKe
 function storeScripts(a){localStorage.setItem(scriptStoreKey,JSON.stringify(a))}
 $('scriptAutoMode').onclick=()=>{scriptMode='auto';$('scriptManualFields').classList.add('hidden');$('scriptAutoMode').className='btn primary';$('scriptManualMode').className='btn secondary';$('scriptModeHelp').textContent='주제만 입력하면 기본 장르와 구성을 추천하는 빠른 제작 방식입니다.'};
 $('scriptManualMode').onclick=()=>{scriptMode='manual';$('scriptManualFields').classList.remove('hidden');$('scriptManualMode').className='btn primary';$('scriptAutoMode').className='btn secondary';$('scriptModeHelp').textContent='인물, 결말, 장면 수를 직접 지정해 대본 구성을 만듭니다.'};
-function buildScriptDraft(){
- const topic=$('scriptTopic').value.trim();
- if(!topic){$('scriptStatus').textContent='이야기 주제를 먼저 입력해 주세요.';return}
- const genre=$('scriptGenre').value==='자동 추천'?(scriptMode==='auto'?'주제 기반 자동 추천':'자유 창작'):$('scriptGenre').value;
- const length=$('scriptLength').value, format=$('scriptFormat').value, tone=$('scriptTone').value;
- const chars=scriptMode==='manual'&&$('scriptCharacters').value.trim()?$('scriptCharacters').value.trim():'등장인물은 주제와 장르에 맞게 설정 (이름·나이·외모·성격을 확정한 뒤 모든 장면에서 동일하게 유지)';
- const ending=scriptMode==='manual'&&$('scriptEnding').value.trim()?$('scriptEnding').value.trim():'마지막 장면에서 주제의 핵심 진실 또는 감정적 의미가 드러나는 여운 있는 결말';
- const countRaw=scriptMode==='manual'?$('scriptSceneCount').value:'자동 추천';
- const count=countRaw==='자동 추천'?(length==='30초'?5:length==='60초'?8:length==='90초'?10:length==='3분'?12:length==='5분'?15:20):parseInt(countRaw,10);
- const beats=['강렬한 첫 장면과 궁금증','인물과 상황 소개','갈등의 시작','갈등이 커지는 사건','숨겨진 단서 또는 감정의 변화','진실이 드러나는 순간','최고조의 선택과 행동','여운을 남기는 마무리'];
- let out=`[여름 AI STUDIO 대본 초안]\n주제: ${topic}\n장르: ${genre}\n영상 길이: ${length}\n화면 비율: ${format}\n대사·연출: ${tone}\n제작 방식: ${scriptMode==='auto'?'자동 구성':'직접 설정'}\n\n[등장인물]\n${chars}\n\n[전체 줄거리]\n${topic}을(를) 중심으로 ${genre} 장르의 이야기를 전개한다. 초반에는 시청자의 궁금증을 만드는 사건을 제시하고, 중반에는 인물의 선택과 갈등을 쌓는다. 후반에는 감정 또는 사건의 핵심을 드러내고 자연스럽게 결말로 연결한다.\n\n[장면별 대본]\n`;
- for(let i=0;i<count;i++){
-  const beat=beats[Math.min(i,beats.length-1)];
-  out+=`\n장면 ${i+1} — ${beat}\n화면: ${topic}의 흐름에 맞는 구체적인 행동과 표정을 보여준다. 인물의 얼굴, 헤어스타일, 의상, 장소와 시간대를 앞뒤 장면에서 동일하게 유지한다.\n대사: [이 장면의 인물과 상황에 맞는 짧고 자연스러운 대사 작성]\n연출: ${tone}. 불필요한 효과음 표현이나 의미 없는 추임새는 넣지 않는다.\n`;
- }
- out+=`\n[결말 방향]\n${ending}\n\n[제작 메모]\n- 장면 순서와 인과관계를 유지한다.\n- 인물별 말투와 목소리 특성을 일관되게 유지한다.\n- 대본에 없는 인물·소품·행동을 임의로 추가하지 않는다.\n- 자막·화면 글자는 편집 단계에서 별도로 결정한다.\n- 이 결과는 편집 가능한 초안 템플릿이며, 실제 AI가 작성한 완성 대본은 아니다.\n`;
- currentScript=out;$('scriptOutput').value=out;$('scriptOutputMeta').textContent=`${length} · ${count}개 장면`;$('scriptStatus').textContent='초안 구성을 만들었습니다. 대본을 직접 수정한 뒤 저장하거나 영상 스튜디오로 보내세요.';$('scriptSaveStatus').textContent='';
+function sceneCountFor(length, countRaw){
+ if(countRaw && countRaw!=='자동 추천') return parseInt(countRaw,10);
+ return length==='30초'?5:length==='60초'?8:length==='90초'?10:length==='3분'?12:length==='5분'?15:20;
 }
-$('makeScript').onclick=buildScriptDraft;
+function makeScriptPrompt(){
+ const topic=$('scriptTopic').value.trim();
+ if(!topic) throw new Error('이야기 주제를 먼저 입력해 주세요.');
+ const genre=$('scriptGenre').value==='자동 추천'?'주제에 가장 어울리는 장르를 직접 판단하고 첫머리에 선택 이유를 한 줄로 제시':$('scriptGenre').value;
+ const length=$('scriptLength').value, format=$('scriptFormat').value, tone=$('scriptTone').value;
+ const chars=scriptMode==='manual'?$('scriptCharacters').value.trim():'';
+ const ending=scriptMode==='manual'?$('scriptEnding').value.trim():'';
+ const count=sceneCountFor(length,scriptMode==='manual'?$('scriptSceneCount').value:'자동 추천');
+ return {topic,length,format,tone,count,genre,prompt:`너는 한국 시청자 50~70대가 몰입하는 완성도 높은 드라마 전문 작가다. 아래 조건으로 실제 촬영·AI 영상 제작에 바로 쓸 수 있는 완성 대본을 한국어로 작성하라. 빈칸, 안내문, 대괄호 플레이스홀더, "대사 작성" 같은 지시문을 절대 남기지 마라.
+
+[제작 조건]
+주제/핵심 소재: ${topic}
+장르: ${genre}
+영상 길이: ${length}
+화면 비율: ${format}
+대사와 연출 톤: ${tone}
+장면 수: 정확히 ${count}개
+${chars?'사용자 지정 등장인물(가능한 한 그대로 반영):\n'+chars:'등장인물은 네가 직접 창작하고 이름·나이·외모·헤어스타일·의상·성격·말투를 확정하라.'}
+${ending?'원하는 결말/필수 장면:\n'+ending:'결말은 주제에 맞는 설득력 있는 반전 또는 감정적 여운으로 직접 설계하라.'}
+
+[필수 작성 규칙]
+1. 먼저 제목, 한 줄 로그라인, 장르, 예상 러닝타임을 제시한다.
+2. 등장인물 2~5명을 정하고 각 인물의 이름, 나이, 외모, 헤어스타일, 고정 의상, 성격, 말투와 목소리 느낌을 구체적으로 확정한다.
+3. 전체 줄거리는 시작-갈등-반전/절정-결말의 인과관계가 자연스럽게 이어지도록 실제 사건 중심으로 작성한다.
+4. 장면은 정확히 ${count}개. 각 장면에 시간 배분을 표시하고 합계가 ${length}에 맞게 한다.
+5. 각 장면마다 [장소/시간], [화면과 행동], [인물 표정·감정], [대사]를 구체적으로 쓴다. 대사는 누가 말하는지 이름을 붙이고 실제 한국인이 말하는 자연스러운 문장으로 쓴다.
+6. 인물의 얼굴·헤어·의상·소품·장소·시간 흐름을 장면 사이에 일관되게 유지한다. 장면마다 새로운 인물이나 소품을 이유 없이 추가하지 않는다.
+7. 첫 장면은 3초 안에 시선을 잡는 사건 또는 대사로 시작한다. 중반은 갈등과 단서를 단계적으로 쌓고, 후반은 앞서 심은 단서로 진실을 밝혀라.
+8. 마지막 장면은 이야기의 감정적 의미가 남도록 마무리한다. 억지 설명, 반복 대사, 의미 없는 추임새, 불필요한 효과음 표기는 쓰지 않는다.
+9. 화면에 보일 자막이나 글자는 지정하지 않는다. 편집 단계에서 추가할 수 있도록 한다.
+10. 장면마다 영상 제작자가 그대로 프롬프트로 옮길 수 있을 정도로 행동·구도·카메라 움직임을 구체화한다.
+
+[출력 형식]
+제목 / 로그라인 / 제작 정보
+등장인물 설정
+전체 줄거리
+장면별 완성 대본 (장면 1부터 ${count}까지)
+인물·의상·장소 연속성 체크
+결말의 여운
+
+완성 대본만 출력하라. 작성 지시나 메타 설명은 출력하지 마라.`};
+}
+function extractGeminiText(data){
+ if(data && typeof data.output_text==='string' && data.output_text.trim()) return data.output_text.trim();
+ const found=[];
+ function walk(v){
+  if(!v)return;
+  if(Array.isArray(v)){v.forEach(walk);return;}
+  if(typeof v==='object'){
+   if(v.type==='text' && typeof v.text==='string') found.push(v.text);
+   if(v.type==='model_output' && Array.isArray(v.content)) walk(v.content);
+   if(v.output && Array.isArray(v.output)) walk(v.output);
+   if(v.outputs && Array.isArray(v.outputs)) walk(v.outputs);
+   if(v.content && Array.isArray(v.content)) walk(v.content);
+   if(v.steps && Array.isArray(v.steps)) walk(v.steps);
+  }
+ }
+ walk(data);
+ return found.join('\n').trim();
+}
+async function buildScriptWithAI(){
+ const key=$('geminiKey').value.trim();
+ if(!key){$('scriptStatus').textContent='먼저 Google AI Studio에서 발급한 Gemini API 키를 입력해 주세요.';return}
+ let cfg;
+ try{cfg=makeScriptPrompt()}catch(e){$('scriptStatus').textContent=e.message;return}
+ $('makeScript').disabled=true;$('makeScript').textContent='생성 중… 잠시 기다려 주세요';
+ $('scriptStatus').textContent='Gemini가 등장인물과 장면별 대사를 작성하고 있습니다. 몇 분 걸릴 수 있어요.';
+ try{
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/interactions',{
+   method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+   body:JSON.stringify({model:'gemini-3.6-flash',input:cfg.prompt,store:false,generation_config:{max_output_tokens:8192,thinking_level:'low'}})
+  });
+  const data=await res.json();
+  if(!res.ok){const msg=data?.error?.message||('HTTP '+res.status);throw new Error(msg)}
+  const output=extractGeminiText(data);
+  if(!output) throw new Error('AI 응답에서 대본 텍스트를 찾지 못했습니다. 다시 시도해 주세요.');
+  const header=`[여름 AI STUDIO · Gemini AI 완성 대본]\n주제: ${cfg.topic}\n영상 길이: ${cfg.length} · ${cfg.format}\n장면 수: ${cfg.count}\n대사·연출: ${cfg.tone}\n제작 방식: 실제 AI 생성\n\n`;
+  currentScript=header+output;$('scriptOutput').value=currentScript;$('scriptOutputMeta').textContent=`${cfg.length} · ${cfg.count}개 장면 · AI 생성`;
+  $('scriptStatus').textContent='완성 대본을 생성했습니다. 내용을 확인하고 필요하면 수정해 주세요.';$('scriptSaveStatus').textContent='';
+ }catch(e){
+  let msg=e.message||'알 수 없는 오류';
+  if(msg.includes('API_KEY_INVALID')||msg.toLowerCase().includes('api key not valid'))msg='API 키가 올바르지 않습니다. AI Studio에서 키를 다시 확인해 주세요.';
+  else if(msg.includes('PERMISSION_DENIED'))msg='이 API 키에 Gemini API 사용 권한이 없습니다.';
+  else if(msg.includes('RESOURCE_EXHAUSTED'))msg='무료 사용 한도 또는 요청 한도에 도달했습니다. 잠시 후 다시 시도하거나 AI Studio 사용량을 확인해 주세요.';
+  $('scriptStatus').textContent='생성 실패: '+msg;
+ }finally{$('geminiKey').value='';$('makeScript').disabled=false;$('makeScript').textContent='✨ AI 완성 대본 생성';}
+}
+$('makeScript').onclick=buildScriptWithAI;
 $('copyScript').onclick=async()=>{const t=$('scriptOutput').value.trim();if(!t){$('scriptSaveStatus').textContent='복사할 대본이 없습니다.';return}try{await navigator.clipboard.writeText(t);$('scriptSaveStatus').textContent='대본을 복사했습니다.'}catch{$('scriptSaveStatus').textContent='클립보드를 사용할 수 없습니다. 대본을 길게 눌러 복사해 주세요.'}};
 $('downloadScript').onclick=()=>{const t=$('scriptOutput').value.trim();if(!t){$('scriptSaveStatus').textContent='저장할 대본이 없습니다.';return}const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yeoreum-script-'+new Date().toISOString().slice(0,10)+'.txt';a.click();URL.revokeObjectURL(a.href);$('scriptSaveStatus').textContent='TXT 파일 저장을 시작했습니다.'};
 $('sendScriptToVideo').onclick=()=>{const t=$('scriptOutput').value.trim();if(!t){$('scriptSaveStatus').textContent='먼저 대본 초안을 만들어 주세요.';return}$('videoPrompt').value=t;go('video');$('copyVideo').textContent='영상 프롬프트 복사';};
